@@ -1,0 +1,38 @@
+<%- include('./partials/head', { title: 'Profile' }) %>
+<%- include('./partials/header', { user }) %>
+<div class="container">
+  <main class="content fade-in">
+    <% if (error) { %><div class="error"><%= error %></div><% } %>
+    <% if (success) { %><div class="success"><%= success %></div><% } %>
+
+    <section class="grid-2">
+      <div class="card">
+        <h3>Profile</h3>
+        <img class="avatar" src="<%= user.avatarUrl %>"/>
+        <form action="/users/me" method="post">
+          <label>Name</label>
+          <input type="text" name="name" value="<%= user.name %>" />
+          <button class="btn-primary">Save</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Change photo</h3>
+        <form action="/users/me/avatar" method="post" enctype="multipart/form-data">
+          <input type="file" name="avatar" accept="image/*" required />
+          <button class="btn-outline">Upload</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Change password</h3>
+        <form action="/users/me/password" method="post">
+          <input type="password" name="currentPassword" placeholder="Current password" required />
+          <input type="password" name="newPassword" placeholder="New password" required />
+          <button class="btn-outline">Update</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+</body></html>

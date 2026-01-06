@@ -1,0 +1,29 @@
+<%- include('./partials/head', { title: 'Dashboard' }) %>
+<%- include('./partials/header', { user }) %>
+<div class="container">
+  <%- include('./partials/sidebar', { project: null }) %>
+  <main class="content fade-in">
+    <section class="create-project tilt-in">
+      <form action="/projects" method="post" class="create-form">
+        <input type="text" name="name" placeholder="Project name" required />
+        <input type="text" name="description" placeholder="Description" />
+        <input type="date" name="startDate" />
+        <input type="date" name="endDate" />
+        <button class="btn-primary">Create Project</button>
+      </form>
+    </section>
+
+    <section class="cards">
+      <% projects.forEach(p => { %>
+        <div class="card hover-rise">
+          <h3><%= p.name %></h3>
+          <p><%= p.description %></p>
+          <p>Duration: <%= p.startDate?.toDateString() %> - <%= p.endDate ? p.endDate.toDateString() : 'N/A' %></p>
+          <a class="btn-outline" href="/projects/<%= p._id %>">Open</a>
+        </div>
+      <% }) %>
+    </section>
+  </main>
+</div>
+<script src="/js/dashboard.js"></script>
+</body></html>

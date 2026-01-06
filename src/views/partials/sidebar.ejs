@@ -1,0 +1,16 @@
+<aside class="sidebar slide-in-left">
+  <nav>
+    <a href="/projects/dashboard">Dashboard</a>
+    <a href="/users/me">My Profile</a>
+  </nav>
+  <% if (project) { %>
+    <div class="project-info">
+      <h3>Members</h3>
+      <ul>
+        <% project.members.forEach(m => { %>
+          <li><img src="<%= m.avatarUrl %>" class="avatar-xs"> <%= m.name %> (<%= m.email %>)</li>
+        <% }) %>
+      </ul>
+    </div>
+  <% } %>
+</aside>

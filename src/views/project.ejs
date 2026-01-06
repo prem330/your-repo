@@ -1,0 +1,64 @@
+<%- include('./partials/head', { title: project.name }) %>
+<%- include('./partials/header', { user }) %>
+<div class="container">
+  <%- include('./partials/sidebar', { project }) %>
+  <main class="content fade-in">
+    <section class="project-header">
+      <h2 class="bounce-in"><%= project.name %></h2>
+      <p><%= project.description %></p>
+      <p>Duration: <%= project.startDate?.toDateString() %> - <%= project.endDate ? project.endDate.toDateString() : 'N/A' %></p>
+    </section>
+
+    <section class="actions grid-2">
+      <div class="card">
+        <h3>Add member</h3>
+        <form action="/projects/<%= project._id %>/members" method="post">
+          <input type="email" name="email" placeholder="member email" required />
+          <button class="btn-primary">Add</button>
+        </form>
+        <h4>Invite via email</h4>
+        <form action="/invites/<%= project._id %>/send" method="post">
+          <input type="email" name="email" placeholder="invite email" required />
+          <button class="btn-outline">Send invite</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Create task</h3>
+        <form action="/tasks/<%= project._id %>" method="post">
+          <input type="text" name="title" placeholder="Title" required />
+          <textarea name="description" placeholder="Description"></textarea>
+          <input type="email" name="assigneeEmail" placeholder="Assignee email (optional)" />
+          <input type="date" name="dueDate" />
+          <select name="priority">
+            <option>low</option><option selected>medium</option><option>high</option>
+          </select>
+          <button class="btn-primary">Create</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="tasks">
+      <h3>Tasks</h3>
+      <div class="task-list">
+        <% tasks.forEach(t => { %>
+          <div class="task-card hover-rise">
+            <h4><%= t.title %> <span class="chip <%= t.status %>"><%= t.status %></span></h4>
+            <p><%= t.description %></p>
+            <p>Assignee: <%= t.assignee ? t.assignee.name : 'Unassigned' %></p>
+            <form action="/tasks/<%= t._id %>/status" method="post">
+              <select name="status">
+                <option <%= t.status==='todo' ? 'selected' : '' %> value="todo">To do</option>
+                <option <%= t.status==='in-progress' ? 'selected' : '' %> value="in-progress">In progress</option>
+                <option <%= t.status==='done' ? 'selected' : '' %> value="done">Done</option>
+              </select>
+              <button class="btn-small">Update</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/js/project.js"></script>
+</body></html>

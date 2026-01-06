@@ -1,0 +1,2 @@
+.auth-container { display: grid; place-items: center; min-height: 100vh; padding: 16px; }
+.auth-container .card { max-width: 360px; width: 100%; }

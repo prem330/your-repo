@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="left">
+    <h1 class="fade-in">Welcome, <%= user?.name || 'Guest' %></h1>
+  </div>
+  <div class="right">
+    <div class="profile">
+      <img src="<%= user?.avatarUrl %>" alt="avatar" class="avatar bounce-in">
+      <div class="menu">
+        <a href="/users/me">Profile</a>
+        <form action="/auth/logout" method="post"><button class="btn-small">Logout</button></form>
+      </div>
+    </div>
+    <a class="notif" href="/users/notifications">Notifications</a>
+  </div>
+</header>

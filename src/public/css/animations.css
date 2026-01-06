@@ -1,0 +1,13 @@
+.fade-in { animation: fadeIn .8s ease both; }
+.bounce-in { animation: bounceIn .6s ease both; }
+.slide-in-left { animation: slideInLeft .6s ease both; }
+.float-up { animation: floatUp .8s ease both; }
+.tilt-in { animation: tiltIn .6s ease both; }
+.hover-rise { transition: transform .2s ease, box-shadow .2s ease; }
+.hover-rise:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,.25); }
+
+@keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
+@keyframes bounceIn { 0% { transform: scale(.9); opacity: 0 } 60% { transform: scale(1.02); opacity: 1 } 100% { transform: scale(1) } }
+@keyframes slideInLeft { from { transform: translateX(-12px); opacity: 0 } to { transform: translateX(0); opacity: 1 } }
+@keyframes floatUp { from { transform: translateY(8px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+@keyframes tiltIn { from { transform: rotate(-1deg); opacity: 0 } to { transform: rotate(0); opacity: 1 } }
